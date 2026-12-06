@@ -193,6 +193,168 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p><strong>Research Question and Purpose</strong></p>
+<p>Record linkage is the process of identifying records from different datasets that describe the same individual. This is useful for when information about the same population is maintained in separate files, however, name and date of birth differences can make it difficult to determine whether two records belong to the same person.</p>
+<p>This assignment examines how accurately the records for the TRS and TEA datasets can be linked using first name, last name, and date of birth. We look at the accuracy of record matching from two datasets when identifying information contains errors.</p>
+<p><strong>Methods</strong></p>
+<p>I used a combination of deterministic and probabilistic record linkage. Deterministic matching applies predetermined rules to identify records and information. Probabilistic matching evaluates similar names and birth dates to identify potential matches that the deterministic rules may miss.</p>
+<p>The probabilistic process compared first and last names and birth dates using a weighted similarity score. The original workshop weights were:</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Last name similarity: 0.4</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; First name similarity: 0.3</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Date of birth similarity: 0.3</p>
+<p>The combined score was calculated using the following formula</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Score=0.4(Last) + 0.3(First)+0.3(DOB)</p>
+<p>A threshold of 0.94 was selected for the final linkage. In the analysis I prioritized precision because an incorrect link can cause two different individuals to be treated as one person and affect the counts and comparisons. Recall was also important because missing true matches would leave duplicate records in the linked dataset.</p>
+<p>The final combined result contained 102 links: 100 true matches and 2 false positives. This produced a precision of 98%, recall of 100%, and F1 score of 99%.&nbsp;</p>
+<p><strong>Comparison</strong></p>
+<p>The table compares the deterministic step, the additional probabilistic step, and the combined result.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Deterministic</td>
+<td>97.6%</td>
+<td>83%</td>
+<td>89.7%</td>
+</tr>
+<tr class="even">
+<td>Probabilistic</td>
+<td>100%</td>
+<td>17%</td>
+<td>29.1%</td>
+</tr>
+<tr class="odd">
+<td>Combined</td>
+<td>98%</td>
+<td>100%</td>
+<td>99%</td>
+</tr>
+</tbody>
+</table>
+<p>The probabilistic row represents the additional matches found after the deterministic step rather than a separate model applied to every record. It added 17 true matches and no additional false positive. Those 17 matches represented all of the true matches missed by the deterministic process. The probabilistic step recovered 100% of the remaining true matches. Which can also be viewed as 17% of all 100 true matches.</p>
+<p>The deterministic process did well at identifying strong matches, but it missed 17 true pairs. Adding probabilistic matching recovered those records and increased overall recall to 100%. The combined result was more complete than the deterministic process.</p>
+<p><strong>Analysis</strong></p>
+<p>I tested different matching thresholds from 0.7 to 0.99 to understand how the threshold affected precision, recall, and F1. Lower thresholds accepted more possible matches but also allowed more incorrect links. Higher thresholds reduced false positives, but they could also exclude true matches. At a threshold of 0.94, the results for the 40$ corruption experiment contained 100 true matches, 2 false positives, and no false negatives. Precision was 98%, recall was 100%, and F1 was 99%. The threshold curve illustrated the trade off between accepting more possible matches and avoiding incorrect links. The selected threshold is marked with the vertical line.</p>
+<p><img src="PrecisionsrecallF1.png" class="img-fluid"></p>
+<p><strong>Error Analysis</strong></p>
+<p>I tested how different corruption rates affected deterministic matching. As the corruption rate increased from 10% to 40%, the number of records identified by the rules decreased. At 10%, the deterministic process identified 99 matches. At 40%, there were 85. This shows how mistakes in names and dates of birth can make exact-rule matching less accurate. &nbsp;</p>
+<p>To test blocking, I looked at candidate pairs whose last names began with the same letter. This reduced the number of candidate pairs from 172,225 to 19,828. It also removed one true match and reduced recall from 100% to 99% for remaining matching.</p>
+<p>A separate experiment used agreement rates form the data to calculate alternative matching weights. The weights were around 0.22 for first names and last names, and 0.56 for dates of birth. When used on the experiment, 36 false positives were created and a precision of 73.5%. This result was weaker than the original weighted approach used at the tested threshold. This may be due to the high weight assigned to birth dates making pairs with matching dates but incorrect names, thus receiving a higher score.</p>
+<p><img src="Sensitivityacrossthresholds.png" class="img-fluid"></p>
+<p><strong>Limitations</strong></p>
+<p>This linked file is a claim that two records describe the same person, it is not proof of identity. The analysis only used first names, last names, and birthdays; it did not include additional information that could help differentiate between two people.</p>
+<p>Incorrect links can also affect downstream results. In this experiment, the two false-positive links merged records belonging to different people. If each linked pair is treated as a single individual, the number of different individuals would be underestimated as well. Generally, false positives lead to undercounting, while missing true matches can lead to overcounting.</p>
+<p>Overall, combing deterministic and probabilistic linkage improved the completeness of the linked file. However, the results demonstrate why record linkage should be evaluated carefully before ethe linked data can be used for further analysis.</p>
+<p><strong>Code</strong></p>
+<p>To find the threshold:</p>
+<pre><code>results_10 &lt;- run_corruption_experiment(
+  tea_10, "10%", threshold = 0.85
+)
+
+results_20 &lt;- run_corruption_experiment(
+  tea_20, "20%", threshold = 0.85
+)
+
+results_40 &lt;- run_corruption_experiment(
+  tea_40, "40%", threshold = 0.85
+)</code></pre>
+<p>Evaluating the threshold:</p>
+<pre><code>thresholds &lt;- seq(0.70, 0.99, by = 0.01)
+
+# For each threshold, compare accepted matches
+# with the full validation set and calculate:
+#
+# precision = true positives / accepted matches
+# recall    = true positives / known true matches
+# F1        = 2 * precision * recall /
+#             (precision + recall)</code></pre>
+<p>Threshold Curve:</p>
+<pre><code>library(ggplot2)
+library(dplyr)
+library(tidyr)
+
+threshold_plot_data &lt;- sensitivity_results %&gt;%
+  select(
+    corruption_rate,
+    threshold,
+    precision,
+    recall,
+    f1
+  ) %&gt;%
+  pivot_longer(
+    cols = c(precision, recall, f1),
+    names_to = "metric",
+    values_to = "value"
+  )
+
+ggplot(
+  threshold_plot_data,
+  aes(x = threshold, y = value, color = metric)
+) +
+  geom_line(linewidth = 1) +
+  geom_vline(
+    xintercept = 0.94,
+    linetype = "dashed",
+    color = "black"
+  ) +
+  facet_wrap(~corruption_rate) +
+  scale_x_continuous(
+    breaks = seq(0.70, 0.99, by = 0.05)
+  ) +
+  scale_y_continuous(limits = c(0, 1)) +
+  labs(
+    title = "Record Linkage Performance Across Thresholds",
+    subtitle = "Dashed line marks the selected threshold of 0.94",
+    x = "Matching Threshold",
+    y = "Metric Value",
+    color = "Performance Metric"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(
+      angle = 45,
+      hjust = 1
+    ),
+    legend.position = "bottom"
+  )</code></pre>
+<p>False Positives and False Negatives:</p>
+<pre><code>accepted_matches &lt;- results_40$matches %&gt;%
+  filter(
+    source == "Deterministic" |
+    match_score &gt;= 0.94
+  )
+
+false_positives &lt;- accepted_matches %&gt;%
+  anti_join(
+    true_matches,
+    by = c("record_id_a", "record_id_b")
+  )
+
+false_negatives &lt;- true_matches %&gt;%
+  anti_join(
+    accepted_matches,
+    by = c("record_id_a", "record_id_b")
+  )
+
+nrow(false_positives)
+nrow(false_negatives)</code></pre>
+<p>Blocking:</p>
+<pre><code>blocked_pairs &lt;- unmatched_a %&gt;%
+  inner_join(
+    unmatched_b,
+    by = character()
+  ) %&gt;%
+  filter(
+    substr(last_name_std.x, 1, 1) ==
+    substr(last_name_std.y, 1, 1)
+  )</code></pre>
 
 
 
