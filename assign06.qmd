@@ -2,3 +2,47 @@
 title: "assign06"
 format: html
 ---
+
+This assignment examines presidential communication through text analysis of three different sources: tweets surrounding the November 2021 Biden-XI summit, documents from the Compilation of Presidential Documents through GovInfo, and presidential inaugural addresses from 1945 to 2025. Using quantitative text analysis, word frequency, reoccurring themes, language differences, and similarities across presidential administrations were examined.
+
+These sources provide different perspectives on political communication. Social media captures more public-facing statements while GovInfo provides formal presidential communications and official records. Inaugural addresses offer a longer historical perspective on how presidents communicated their priorities and policial messages when they were entering office.
+
+**Twitter and the Biden-Xi Sumit**
+
+The first part of the analysis examines tweets related to the 2021 virtual summit between President Joe Biden and Chinese President Xi Jinping. The dataset provides an opportunity to examine how the summit and US-China relations were discussed on social media.
+
+The most frequently occurring words help identity the central topics within the collected tweets. However, word frequency does not indicate the attitude; they show which terms were most prominent.
+
+Insert graph 1, top word frequencies from twitter
+
+Hashtags and mentions provide another way to understand how users participated in the conversation. Hashtags can indicate the topics used water to associate with, while mentions can identify individuals or accounts receiving the attention. The network visualizations help show connectiosn between users and trending topics.
+
+Insert graph 2 hashtag bnetwork.
+
+Inseert graph 3 mention network
+
+The latent semantic analysis (LSA) provides an additional way to explore patterns in the tweet collection by identifying underlying relationships among terms and documents. These analyses illustrate how social media can capture public discussion and engagement surrounding an international political event. However, because the dataset was collected using specific search terms, it should be treated as a representative sample of all public opinion.
+
+Graph 4 LSA visualization
+
+**GovInfo Presidential Documents**
+
+The second part examines presidential documents collected from GovInfo’s Compilation of Presidential Documents. The collection focuses on documents mentioning Xi Jingping beginning in 2021. Unlike tweets, these documents represent official presidential communications and provide insight into administrative discussions.
+
+The corpus contained 417 documents, of which 416 mentioned Xi Jingping. A comparison of Biden and Xi Jingping showed 369 documents mentioning both, 47 mentioning Xi Jingping without discussing Biden, and one mentioning Biden without discussing Xi Jingping.
+
+Cross tabulation of mentioning joe and Xi Jingping
+
+The keyword-in-context (KWIC) analysis provides context for how Xi Jingping was referenced. Examining surrounding words helps distinguish whether references occurred in discussions of diplomacy, international relations, official meetings, or other areas. Some results may include document metadata rather than the main presidential communication, showing to be a limitation in the results.
+
+KWIC Xi Jingping
+
+The most frequent words in the cleaned GovInfo corpus included terms such as ”people, country, world, security, China and United States”. These terms suggest that the documents frequently addressed national and international policy. Some common words associated with spoken remarks, such as “going, know, and thank” were removed during cleaning.
+
+Top features from the cleaned corpus
+
+The keyness analysis compared documents classified as belonging to the Biden administration with those classified as belonging to the Trump administration. Words such as “press, briefing, announced, national, and security” were particularly associated with the Biden group. This suggests differences in the types of documents and communication that represent the two groups. However, these differences may reflect document formats, administrative practices, and metadata rather than difference sin pollical priorities.
+
+Gov info keynness plot bidenxtrump
+
+**Presidential Inaugural Addresses 1945-2025**
