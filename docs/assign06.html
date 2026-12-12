@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>assign06 – Kinlie Gohl</title>
+<title>Assignment 6 – Kinlie Gohl</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -176,7 +176,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">assign06</h1>
+<h1 class="title">Assignment 6</h1>
 </div>
 
 
@@ -193,6 +193,78 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p><strong>Text Analysis of Presidential Communication</strong></p>
+<p>This assignment examines presidential communication through text analysis of three different sources: tweets surrounding the November 2021 Biden-XI summit, documents from the <em>Compilation of Presidential Documents</em> through GovInfo, and presidential inaugural addresses from 1945 to 2025. Using quantitative text analysis, word frequency, reoccurring themes, language differences, and similarities across presidential administrations were examined.</p>
+<p>These sources provide different perspectives on political communication. Social media captures more public-facing statements while GovInfo provides formal presidential communications and official records. Inaugural addresses offer a longer historical perspective on how presidents communicated their priorities and political messages when they were entering office.</p>
+<p><strong>Twitter and the Biden-Xi Summit</strong></p>
+<p>The first part of the analysis examines tweets related to the 2021 virtual summit between President Joe Biden and Chinese President Xi Jinping. The data set provides an opportunity to examine how the summit and US-China relations were discussed on social media.</p>
+<p>The most frequently occurring words help identity the central topics within the collected tweets. However, word frequency does not indicate the attitude; they show which terms were most prominent.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="biden-xi-tweets-most-frequent.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+<p>Hash-tags and mentions provide another way to understand how users participated in the conversation. Hash-tags can indicate the topics used water to associate with, while mentions can identify individuals or accounts receiving the attention. The network visualizations help show connections between users and trending topics.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="hashtag-network.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="mention-network.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+<p><strong>GovInfo Presidential Documents</strong></p>
+<p>The second part examines presidential documents collected from GovInfo’s Compilation of Presidential Documents. The collection focuses on documents mentioning Xi Jingping beginning in 2021. Unlike tweets, these documents represent official presidential communications and provide insight into administrative discussions.</p>
+<p>The corpus contained 417 documents, of which 416 mentioned Xi Jingping. A comparison of Biden and Xi Jingping showed 369 documents mentioning both, 47 mentioning Xi Jingping without discussing Biden, and one mentioning Biden without discussing Xi Jingping.</p>
+<p>The keyword-in-context (KWIC) analysis provides context for how Xi Jingping was referenced. Examining surrounding words helps distinguish whether references occurred in discussions of diplomacy, international relations, official meetings, or other areas. Some results may include document metadata rather than the main presidential communication, showing to be a limitation in the results.</p>
+<p>The most frequent words in the cleaned GovInfo corpus included terms such as ”people, country, world, security, China and United States”. These terms suggest that the documents frequently addressed national and international policy. Some common words associated with spoken remarks, such as “going, know, and thank” were removed during cleaning.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="word-frequency-govinfo.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+<p>The keyness analysis compared documents classified as belonging to the Biden administration with those classified as belonging to the Trump administration. Words such as “press, briefing, announced, national, and security” were particularly associated with the Biden group. This suggests differences in the types of documents and communication that represent the two groups. However, these differences may reflect document formats, administrative practices, and metadata rather than differences in political priorities.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="chi2.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+<p><strong>Presidential Inaugural Addresses 1945-2025</strong></p>
+<p>The final part examines 21 presidential inaugural addresses from 1945 to 2025. This corpus provides a historical comparison of presidential language across different administrations and political parties.</p>
+<p>The word-count analysis showed the variation in the length of inaurual addresses. Donald Trump’s 2025 adress was the longest in the corpus, containing 3,347 words, while Franklin D. Roosevelt’s 1945 address was the shortest, containing 633 words. The length of the president’s addresses demonstrate how effectively they are able to communicate their goals and priorities.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="length-of-addresses.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+<p>Lexical diversity was measured using the type-token ration (TTR), which compares the number of unique words with the total number of words in a document. Rooselevels address had the highest TTR at approximately 0.463, while Nixon had the lowest at approximately 0.282. However, TTR is sensitive to document length, meaning shorter speeches can receive higher scores even when their vocabulary is not necessarily more diverse.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="lexical-diversity.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+<p>Readability was examined using the Flesch Reading Ease and Flesch-Kincaid Grade Level measures. Biden’s 2021 address had the highest Flesch Reading Ease score, around 73.20, and the lowest Flesch-Kincaid Grade level, approximately 5.78. Nixon had the highest estimated grade level, 12.30. These findings suggest that the complexity of presidential language varies over time. Readability scores should be interpreted as estimates of sentence and word complexity rather than direct measures of understandability or persuasion.</p>
+<p>The keyness analysis compared Democratic and Republican inaugural addresses to identify words that appeared disproportionately in each party’s speech. Democratic addresses were more strongly associated with words surrounding “democracy, change, journey and generation”. These terms suggest an emphasis on collective progress and future-orientated messages. However, keyness identifies words that are statistically distinctive within a particular corpus, it does not mean that these words are exclusive to one party.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="party-keyness.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+<p><strong>Word Fish Analysis</strong></p>
+<p>Lastly, the Wordfish was used to estimate the relative positions of inaugural addresses along a latent dimension based on word frequencies. The estimated positions ranged from -2.09 for Truman’s 1949 address to 1.46 for Trump’s. The positive feature scores included words such as “glorious, Obama, radical, enforcement, and rebuild”. Negative scores included “basis, joint, conditions, Europe, and imperialism”. These results indicate differences in vocabulary across speeches and historical periods. However, the dimension should not automatically be interpreted as a liberal or conservative ideology. Wordfish is an unsupervised model; it identifies patterns in word use without having predetermined ideologies. The model assumes that differences in document positions and word characters help explain variations in word frequencies. Furthur validation would be necessary to determine whether the dimension reflects ideology, historical context, or other differences in presidential communication.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="wordfish analysis.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+<p><strong>Conclusion</strong></p>
+<p>Across the three sources, presidential communication reflects different audiences, purposes, and methods of production. Tweets provide a snapshot of social medial discussion surrounding a particular diplomatic event, but they cannot represent the entire conversation. GovInfo provides a more formal record of presidential communication, although document selection, formatting, and metadata can influence the results. Inaugural address provides a consistent historically accurate source for examining presidential language over time, but they present a ceremonial form of politics.</p>
+<p>The analysis also demonstrates that quantitative text analysis can identify meaningful patterns while requiring careful interpretation. Word frequency and keyness reveal distinct vocabulary, and Wordfish estimates latent differences in language. However, these techniques do not independently explain why presidents choose particular words, nor does it establish political meaning behind the choices.</p>
+<p>Overall, the assignment demonstrates how text analysis can be used to study political communication across different platforms and historical periods. Combining computational methods with attention to the context and selection of each source provides a more complete understanding of presidential language and its relationship to political leadership, public communication, and international relations.</p>
+<p><strong>Data Note: GovInfo Collection</strong></p>
+<p>The GovInfo data set was collected from the <em>Compilation of Presidential Documents</em>, a collection of official presidential communications maintained by the U.S. Government Publishing Office. Documents were selected using a search referring “Xi Jinping” beginning January 20, 2021. &nbsp;This selection approach captures official documents containing the search term, but it does not capture every presidential communication about China. Documents that discuss China without mentioning Xi Jingping may be excluded. The collection also reflects the editorial and publication practices of the GovInfo source. The resulting corpus containing 417 documents, include 416 that mention Xi Jinping. The analysis used the collected text for academic research and did not redistribute the original documents or API credentials.</p>
 
 
 
